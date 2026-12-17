@@ -1,0 +1,8 @@
+# Generated example outputs
+results/
+*.png
+
+# Octave / editor artefacts
+octave-workspace
+*.asv
+*~
