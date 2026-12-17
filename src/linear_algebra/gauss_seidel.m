@@ -36,8 +36,11 @@ function [x, info] = gauss_seidel(A, b, x0, options)
 %              relative_residual : relative residual with zero denominator
 %                           handled separately.
 %              status     : human-readable termination status.
-%              history    : struct of equal-length column vectors:
-%                           iteration, x, residual, dx.
+%              history    : struct of per-iteration column vectors:
+%                           iteration (n-by-1, values 1..n),
+%                           x (n-by-m matrix whose k-th row is the
+%                           solution after iteration k),
+%                           residual (n-by-1), dx (n-by-1).
 %
 %   Validation and failure handling:
 %     - Validate square A, b dimensions, finite numeric entries, valid x0.

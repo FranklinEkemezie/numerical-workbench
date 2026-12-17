@@ -38,9 +38,11 @@ function [x, info] = jacobi(A, b, x0, options)
 %                           (||A||_2 ||x||_2 + ||b||_2), with the zero
 %                           denominator handled separately.
 %              status     : human-readable termination status.
-%              history    : struct of equal-length column vectors:
-%                           iteration, x (per-iteration solutions),
-%                           residual, dx (change in solution norm).
+%              history    : struct of per-iteration column vectors:
+%                           iteration (n-by-1, values 1..n),
+%                           x (n-by-m matrix whose k-th row is the
+%                           solution after iteration k),
+%                           residual (n-by-1), dx (n-by-1).
 %
 %   Validation and failure handling:
 %     - Validate square A, b dimensions, finite numeric entries, valid x0.
