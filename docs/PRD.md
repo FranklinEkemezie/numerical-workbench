@@ -1,17 +1,17 @@
-Numerical Methods Workbench
+# Numerical Methods Workbench
 
-General Project Requirements Document (PRD)
+## General Project Requirements Document (PRD)
 
-Project: Numerical Methods Workbench
-Technology: GNU Octave
-Project Type: Numerical Computing and Engineering Application
-Target Duration: 14 Days
-Version: 1.0
-Status: Draft
+**Project:** Numerical Methods Workbench  
+**Technology:** GNU Octave  
+**Project Type:** Numerical Computing and Engineering Application  
+**Target Duration:** 14 Days  
+**Version:** 1.0  
+**Status:** Draft
 
 ---
 
-1. Project Overview
+## 1. Project Overview
 
 The Numerical Methods Workbench is a collection of numerical algorithms implemented in GNU Octave for solving common mathematical and engineering problems.
 
@@ -30,7 +30,7 @@ The workbench will contain 20 algorithms organised into eight functional section
 
 Each algorithm will be implemented as an independent, reusable function and supported by appropriate test cases and demonstration examples.
 
-2. Project Objectives
+## 2. Project Objectives
 
 The project shall achieve the following objectives:
 
@@ -43,9 +43,9 @@ The project shall achieve the following objectives:
 7. Compare custom implementations against established numerical methods and Octave's built-in functions where applicable.
 8. Establish a reusable foundation for subsequent engineering modelling, simulation and analysis projects.
 
-9. Project Scope
+## 3. Project Scope
 
-3.1 Included Features
+### 3.1 Included Features
 
 The project shall include:
 
@@ -60,7 +60,7 @@ The project shall include:
 - Computational performance benchmarking where meaningful.
 - Documentation of algorithms, interfaces, assumptions and limitations.
 
-3.2 Excluded Features
+### 3.2 Excluded Features
 
 The following are outside the scope of this project:
 
@@ -74,27 +74,27 @@ The following are outside the scope of this project:
 
 The project is primarily a command-line and script-based numerical computing workbench.
 
-4. Functional Organisation
+## 4. Functional Organisation
 
 The workbench shall consist of the following eight functional sections.
 
-Section| Number of Algorithms
----|-
-Root Finding| 3
-Linear Algebra| 3
-Numerical Differentiation and Integration| 3
-Ordinary Differential Equations| 3
-Interpolation and Approximation| 2
-Numerical Optimisation| 2
-Signal Processing| 2
-Frequency-Domain Analysis and Filtering| 2
-Total| 20
+| Section | Number of Algorithms |
+| --- | --- |
+| Root Finding | 3 |
+| Linear Algebra | 3 |
+| Numerical Differentiation and Integration | 3 |
+| Ordinary Differential Equations | 3 |
+| Interpolation and Approximation | 2 |
+| Numerical Optimisation | 2 |
+| Signal Processing | 2 |
+| Frequency-Domain Analysis and Filtering | 2 |
+| **Total** | **20** |
 
 Each section shall have its own technical requirements document specifying its algorithms, mathematical requirements, functional requirements, inputs, outputs and test cases.
 
-5. General Functional Requirements
+## 5. General Functional Requirements
 
-5.1 Algorithm Implementation
+### 5.1 Algorithm Implementation
 
 - Each algorithm shall be implemented as an independent function.
 - Functions shall accept explicitly defined input arguments.
@@ -103,14 +103,14 @@ Each section shall have its own technical requirements document specifying its a
 - Implementations shall not depend on the corresponding built-in Octave algorithm to perform their primary numerical computation.
 - Supporting built-in functions and operations may be used where they do not defeat the purpose of the implementation.
 
-5.2 Input Validation
+### 5.2 Input Validation
 
 - Functions shall validate required input arguments.
 - Invalid input types, dimensions and parameter values shall be handled appropriately.
 - Iterative algorithms shall support configurable stopping criteria and iteration limits where applicable.
 - Algorithms shall identify and report relevant failure conditions, such as non-convergence or invalid mathematical operations.
 
-5.3 Numerical Results
+### 5.3 Numerical Results
 
 Where applicable, algorithms shall provide:
 
@@ -122,7 +122,7 @@ Where applicable, algorithms shall provide:
 
 The exact output requirements shall be defined in the corresponding section-specific documents.
 
-5.4 Visualisation
+### 5.4 Visualisation
 
 Demonstration scripts shall provide appropriate graphical representations of numerical results.
 
@@ -140,15 +140,15 @@ Depending on the algorithm, visualisations may include:
 
 Visualisations shall be appropriately labelled, with axes, legends and titles where necessary.
 
-6. Non-Functional Requirements
+## 6. Non-Functional Requirements
 
-6.1 Modularity
+### 6.1 Modularity
 
 The workbench shall follow a modular architecture.
 
 Algorithms shall be independently accessible and reusable without requiring modifications to unrelated components.
 
-6.2 Readability and Maintainability
+### 6.2 Readability and Maintainability
 
 - Functions shall have descriptive names.
 - Code shall follow consistent naming and formatting conventions.
@@ -156,41 +156,41 @@ Algorithms shall be independently accessible and reusable without requiring modi
 - Function interfaces and expected behaviour shall be clearly described.
 - Avoid unnecessary code duplication.
 
-6.3 Numerical Reliability
+### 6.3 Numerical Reliability
 
 - Implementations shall be tested against problems with known analytical or independently established numerical solutions.
 - Numerical tolerances shall be considered when comparing floating-point results.
 - Relevant numerical limitations shall be documented.
 - Algorithms shall not silently report incorrect or incomplete results as successful computations.
 
-6.4 Performance
+### 6.4 Performance
 
 - Implementations shall avoid unnecessarily inefficient operations.
 - Computational performance shall be evaluated where meaningful.
 - Comparisons with built-in Octave implementations shall use equivalent problem sizes and appropriate numerical tolerances.
 
-6.5 Portability
+### 6.5 Portability
 
 The workbench shall run in GNU Octave without requiring MATLAB.
 
 Any external Octave package dependencies shall be documented.
 
-7. Testing and Validation Requirements
+## 7. Testing and Validation Requirements
 
 Each algorithm shall undergo appropriate testing before being considered complete.
 
 Testing shall include:
 
-1. Correctness testing: Verify results against known solutions.
-2. Boundary testing: Investigate behaviour with limiting or extreme input conditions.
-3. Invalid input testing: Verify appropriate handling of unsupported inputs.
-4. Numerical accuracy testing: Examine errors introduced by numerical approximations.
-5. Convergence testing: Evaluate convergence behaviour where applicable.
-6. Performance testing: Measure execution time where meaningful.
+1. **Correctness testing:** Verify results against known solutions.
+2. **Boundary testing:** Investigate behaviour with limiting or extreme input conditions.
+3. **Invalid input testing:** Verify appropriate handling of unsupported inputs.
+4. **Numerical accuracy testing:** Examine errors introduced by numerical approximations.
+5. **Convergence testing:** Evaluate convergence behaviour where applicable.
+6. **Performance testing:** Measure execution time where meaningful.
 
 Automated assertions shall be used where appropriate to verify expected results.
 
-8. Documentation Requirements
+## 8. Documentation Requirements
 
 The project shall include:
 
@@ -206,10 +206,11 @@ Each functional section shall have a separate technical requirements document.
 
 Individual algorithms shall also have sufficient documentation to explain their mathematical foundations, implementation assumptions and usage.
 
-9. Proposed Project Structure
+## 9. Proposed Project Structure
 
 The following directory structure is proposed:
 
+```text
 numerical-workbench/
 │
 ├── src/
@@ -249,10 +250,11 @@ numerical-workbench/
 │   └── technical-requirements/
 │
 └── README.md
+```
 
 The directory structure may be refined during implementation, provided the modular organisation and separation of source code, tests, examples and documentation are maintained.
 
-10. Project Deliverables
+## 10. Project Deliverables
 
 The completed project shall deliver:
 
@@ -266,7 +268,7 @@ The completed project shall deliver:
 8. Performance comparisons where meaningful.
 9. General project documentation and execution instructions.
 
-10. Completion Criteria
+## 11. Completion Criteria
 
 The project shall be considered complete when:
 
@@ -279,7 +281,7 @@ The project shall be considered complete when:
 - Documentation is complete and consistent with the implementations.
 - The workbench can be executed in the GNU Octave environment.
 
-12. Project Constraints and Assumptions
+## 12. Project Constraints and Assumptions
 
 - GNU Octave shall be the primary development environment.
 - The project shall be completed within approximately 14 days.
@@ -290,4 +292,4 @@ The project shall be considered complete when:
 
 ---
 
-End of Document
+*End of Document*

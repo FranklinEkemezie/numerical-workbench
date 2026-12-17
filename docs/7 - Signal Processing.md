@@ -1,8 +1,8 @@
-Technical Requirements Document (TRD)
+# Technical Requirements Document (TRD)
 
-Section 7: Signal Processing
+## Section 7: Signal Processing
 
-1. Overview
+## 1. Overview
 
 This section implements two fundamental signal-processing algorithms:
 
@@ -15,77 +15,79 @@ The implementations must be independent of Octave's corresponding built-in algor
 
 ---
 
-2. Functional Requirements
+## 2. Functional Requirements
 
-2.1 Discrete Fourier Transform (DFT)
+### 2.1 Discrete Fourier Transform (DFT)
 
-Objective: Transform a finite discrete-time signal from the time domain into its frequency-domain representation.
+**Objective:** Transform a finite discrete-time signal from the time domain into its frequency-domain representation.
 
-Mathematical specification
+#### Mathematical specification
 
-For a discrete signal containing N samples, the DFT is defined as:
+For a discrete signal containing $N$ samples, the DFT is defined as:
 
-[
-X[k]=\sum_{n=0}^{N-1}x[n]e^{-j2\pi kn/N}
-]
+$$
+X[k] = \sum_{n=0}^{N-1} x[n]\, e^{-j 2\pi k n / N}
+$$
 
 where:
 
-- (x[n]) is the input signal.
-- (X[k]) is the complex frequency-domain representation.
-- (N) is the number of samples.
-- (j=\sqrt{-1}).
-- (k=0,1,\ldots,N-1).
+- $x[n]$ is the input signal.
+- $X[k]$ is the complex frequency-domain representation.
+- $N$ is the number of samples.
+- $j = \sqrt{-1}$.
+- $k = 0, 1, \ldots, N-1$.
 
 The implementation must calculate the transform directly from this definition.
 
-Requirements
+#### Requirements
 
 - Accept a finite, non-empty real-valued signal vector.
-- Calculate all N frequency-domain coefficients.
+- Calculate all $N$ frequency-domain coefficients.
 - Return complex-valued frequency-domain results.
 - Support both row and column input vectors.
 - Preserve the input vector's orientation where practical.
 - Provide an optional sampling frequency for frequency-axis generation and visualisation.
 - Handle signals with arbitrary sample counts; the DFT must not require a power-of-two input length.
 
-Interface
+#### Interface
 
+```matlab
 [X, info] = discrete_fourier_transform(x, fs)
+```
 
 Where:
 
-- "x": Input signal.
-- "fs": Sampling frequency in Hz.
-- "X": Complex DFT coefficients.
-- "info": Metadata, including sample count, frequency bins, and execution details.
+- `x`: Input signal.
+- `fs`: Sampling frequency in Hz.
+- `X`: Complex DFT coefficients.
+- `info`: Metadata, including sample count, frequency bins, and execution details.
 
-Frequency-axis calculation
+#### Frequency-axis calculation
 
-For a sampling frequency (f_s):
+For a sampling frequency $f_s$:
 
-[
-f_k=\frac{k f_s}{N}
-]
+$$
+f_k = \frac{k f_s}{N}
+$$
 
-The full frequency axis contains N bins.
+The full frequency axis contains $N$ bins.
 
 For real-valued input signals, the implementation should also support generating a single-sided amplitude spectrum for visualisation.
 
 The amplitude spectrum must be correctly normalised:
 
-[
-A[k]=\frac{|X[k]|}{N}
-]
+$$
+A[k] = \frac{|X[k]|}{N}
+$$
 
-For a single-sided spectrum, double the amplitudes of the positive-frequency bins, excluding the DC component and the Nyquist component when N is even.
+For a single-sided spectrum, double the amplitudes of the positive-frequency bins, excluding the DC component and the Nyquist component when $N$ is even.
 
-Complexity
+#### Complexity
 
-- Time complexity: (O(N^2)).
-- Space complexity: (O(N)) for the output, excluding temporary storage.
+- Time complexity: $O(N^2)$.
+- Space complexity: $O(N)$ for the output, excluding temporary storage.
 
-Testing requirements
+#### Testing requirements
 
 Test using:
 
@@ -97,97 +99,99 @@ Test using:
 
 Verify that:
 
-- The output contains N frequency coefficients.
+- The output contains $N$ frequency coefficients.
 - Expected frequency components appear at the correct bins.
 - The magnitude spectrum is consistent with the input signal.
-- Results agree with Octave's built-in "fft()" within numerical tolerance.
+- Results agree with Octave's built-in `fft()` within numerical tolerance.
 
 ---
 
-2.2 Moving Average Filter
+### 2.2 Moving Average Filter
 
-Objective: Implement a digital smoothing filter that reduces short-term fluctuations and high-frequency noise in a sampled signal.
+**Objective:** Implement a digital smoothing filter that reduces short-term fluctuations and high-frequency noise in a sampled signal.
 
-Mathematical specification
+#### Mathematical specification
 
-For a causal moving average filter with a window length M:
+For a causal moving average filter with a window length $M$:
 
-[
-y[n]=\frac{1}{M}\sum_{k=0}^{M-1}x[n-k]
-]
+$$
+y[n] = \frac{1}{M} \sum_{k=0}^{M-1} x[n-k]
+$$
 
 where:
 
-- (x[n]) is the input signal.
-- (y[n]) is the filtered output.
-- (M) is the number of samples in the averaging window.
+- $x[n]$ is the input signal.
+- $y[n]$ is the filtered output.
+- $M$ is the number of samples in the averaging window.
 
-The filter calculates the average of the current sample and the preceding M-1 samples.
+The filter calculates the average of the current sample and the preceding $M-1$ samples.
 
-Requirements
+#### Requirements
 
 - Accept a finite, non-empty real-valued signal vector.
-- Accept a positive integer window length M.
+- Accept a positive integer window length $M$.
 - Return an output vector with the same number of samples as the input.
 - Preserve the input vector's orientation where practical.
 - Support window lengths greater than the input signal length.
 - Implement the filtering operation directly rather than relying on Octave's built-in filtering functions.
 
-Startup behaviour
+#### Startup behaviour
 
-For samples where fewer than M previous/current samples are available, use the average of the available samples.
+For samples where fewer than $M$ previous/current samples are available, use the average of the available samples.
 
-For example, with M = 3:
+For example, with $M = 3$:
 
-[
-y[0]=x[0]
-]
+$$
+y[0] = x[0]
+$$
 
-[
-y[1]=\frac{x[0]+x[1]}{2}
-]
+$$
+y[1] = \frac{x[0] + x[1]}{2}
+$$
 
-[
-y[2]=\frac{x[0]+x[1]+x[2]}{3}
-]
+$$
+y[2] = \frac{x[0] + x[1] + x[2]}{3}
+$$
 
-Subsequent outputs use the complete M-sample window.
+Subsequent outputs use the complete $M$-sample window.
 
 This avoids introducing an artificial zero-padding transient at the beginning of the filtered signal.
 
-Interface
+#### Interface
 
+```matlab
 [y, info] = moving_average(x, M)
+```
 
 Where:
 
-- "x": Input signal.
-- "M": Moving average window length.
-- "y": Filtered signal.
-- "info": Metadata, including window length, filter coefficients, and effective delay.
+- `x`: Input signal.
+- `M`: Moving average window length.
+- `y`: Filtered signal.
+- `info`: Metadata, including window length, filter coefficients, and effective delay.
 
-Additional considerations
+#### Additional considerations
 
 The moving average filter has a linear-phase response when operating with a complete fixed-length window.
 
 Its group delay is:
 
-[
-\tau_g=\frac{M-1}{2}
-]
+$$
+\tau_g = \frac{M-1}{2}
+$$
 
 samples.
 
-Increasing M generally produces stronger smoothing but also increases signal delay and can suppress useful signal variations.
+Increasing $M$ generally produces stronger smoothing but also increases signal delay and can suppress useful signal variations.
 
-Complexity
+#### Complexity
 
-- Time complexity: (O(NM)) for a straightforward direct implementation.
-- Space complexity: (O(N)) for the output.
+- Time complexity: $O(NM)$ for a straightforward direct implementation.
+- Space complexity: $O(N)$ for the output.
 
 An optimised running-sum implementation may be explored later, but the initial implementation should prioritise clarity and correctness.
 
-Testing requirements
+#### Testing requirements
 
 Test using:
 
@@ -206,7 +210,7 @@ Verify that:
 - Increasing the window length generally produces stronger smoothing.
 - Results agree with an independently constructed moving-average reference, accounting for the specified startup behaviour.
 
-Visualisation requirements
+#### Visualisation requirements
 
 Plot:
 
@@ -218,7 +222,7 @@ Use these plots to demonstrate noise reduction and the effect of different windo
 
 ---
 
-3. Validation and Error Handling
+## 3. Validation and Error Handling
 
 All implementations must validate their inputs before performing calculations.
 
@@ -236,13 +240,14 @@ The DFT must accept arbitrary positive signal lengths.
 
 ---
 
-4. Built-in Function Comparisons
+## 4. Built-in Function Comparisons
 
 The following Octave functions may be used as reference implementations:
 
-Custom implementation| Octave reference
-Discrete Fourier Transform| "fft()"
-Moving Average Filter| "filter()" or an independently constructed reference
+| Custom implementation | Octave reference |
+| --- | --- |
+| Discrete Fourier Transform | `fft()` |
+| Moving Average Filter | `filter()` or an independently constructed reference |
 
 Built-in functions must not replace the custom implementations.
 
@@ -250,7 +255,7 @@ For the moving average filter, ensure the reference calculation reproduces the p
 
 ---
 
-5. Visualisation Requirements
+## 5. Visualisation Requirements
 
 The section should include the following plots:
 
@@ -264,13 +269,13 @@ Plots must include appropriate titles, axis labels, legends, and units where app
 
 ---
 
-6. Completion Criteria
+## 6. Completion Criteria
 
 This section is considered complete when:
 
 - Both algorithms are implemented independently.
 - All input-validation requirements are satisfied.
-- The DFT agrees with Octave's "fft()" within numerical tolerance.
+- The DFT agrees with Octave's `fft()` within numerical tolerance.
 - The moving average filter produces the expected output and startup behaviour.
 - Test cases pass.
 - Visualisations demonstrate the algorithms' behaviour.

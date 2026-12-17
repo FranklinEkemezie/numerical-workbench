@@ -1,16 +1,15 @@
+# Technical Requirements Document
 
-Technical Requirements Document
+## Section 6: Numerical Optimisation
 
-Section 6: Numerical Optimisation
-
-Project: Numerical Methods Workbench
-Section: Numerical Optimisation
-Target Environment: GNU Octave
-Algorithms: Golden-Section Search, Gradient Descent
+**Project:** Numerical Methods Workbench  
+**Section:** Numerical Optimisation  
+**Target Environment:** GNU Octave  
+**Algorithms:** Golden-Section Search, Gradient Descent
 
 ---
 
-1. Purpose
+## 1. Purpose
 
 This section implements numerical optimisation algorithms for finding approximate minima of real-valued objective functions.
 
@@ -18,20 +17,20 @@ The implementation should demonstrate how optimisation algorithms search for opt
 
 The initial implementation shall focus on unconstrained and bounded optimisation problems without introducing advanced constraint-handling techniques.
 
-2. Scope
+## 2. Scope
 
-2.1 Algorithms
+### 2.1 Algorithms
 
-Algorithm| Optimisation Type| Description
----|-
-Golden-Section Search| One-dimensional, bounded| Uses successive interval reduction to locate a minimum without requiring derivatives.
-Gradient Descent| Multivariable, unconstrained| Iteratively updates the solution in the direction opposite to the gradient.
+| Algorithm | Optimisation Type | Description |
+| --- | --- | --- |
+| Golden-Section Search | One-dimensional, bounded | Uses successive interval reduction to locate a minimum without requiring derivatives. |
+| Gradient Descent | Multivariable, unconstrained | Iteratively updates the solution in the direction opposite to the gradient. |
 
 Both algorithms shall be implemented for minimisation.
 
 Maximisation may be performed by minimising the negative of the objective function, but a separate maximisation interface is not required.
 
-2.2 General Requirements
+### 2.2 General Requirements
 
 Both algorithms shall:
 
@@ -45,26 +44,27 @@ Both algorithms shall:
 
 ---
 
-3. Common Input and Output Requirements
+## 3. Common Input and Output Requirements
 
-3.1 Output Structure
+### 3.1 Output Structure
 
 Each algorithm shall return:
 
-- "xmin": estimated minimiser.
-- "fmin": objective function value at the estimated minimiser.
-- "info": structure containing execution information.
+- `xmin`: estimated minimiser.
+- `fmin`: objective function value at the estimated minimiser.
+- `info`: structure containing execution information.
 
 The information structure should include:
 
-Field| Description
-"converged"| Indicates whether the convergence criteria were satisfied.
-"iterations"| Number of iterations performed.
-"function_evaluations"| Number of objective function evaluations.
-"status"| Termination status.
-"history"| Intermediate optimisation results.
+| Field | Description |
+| --- | --- |
+| `converged` | Indicates whether the convergence criteria were satisfied. |
+| `iterations` | Number of iterations performed. |
+| `function_evaluations` | Number of objective function evaluations. |
+| `status` | Termination status. |
+| `history` | Intermediate optimisation results. |
 
-3.2 Input Validation
+### 3.2 Input Validation
 
 The implementations shall check:
 
@@ -77,69 +77,71 @@ The implementations shall check:
 
 ---
 
-4. Algorithm Requirements
+## 4. Algorithm Requirements
 
-4.1 Golden-Section Search
+### 4.1 Golden-Section Search
 
 Function interface:
 
+```matlab
 [xmin, fmin, info] = golden_section(f, a, b, options)
+```
 
-Objective:
+**Objective:**
 
 Find the approximate minimum of a unimodal function within a specified closed interval without requiring derivative information.
 
-Mathematical formulation:
+**Mathematical formulation:**
 
 Given:
 
-[
-\min_{x\in[a,b]}f(x)
-]
+$$
+\min_{x \in [a,b]} f(x)
+$$
 
 Define the golden ratio:
 
-[
-\phi=\frac{1+\sqrt{5}}{2}
-]
+$$
+\phi = \frac{1 + \sqrt{5}}{2}
+$$
 
 The two interior evaluation points are:
 
-[
-x_1=b-\frac{b-a}{\phi}
-]
+$$
+x_1 = b - \frac{b-a}{\phi}
+$$
 
-[
-x_2=a+\frac{b-a}{\phi}
-]
+$$
+x_2 = a + \frac{b-a}{\phi}
+$$
 
 Evaluate:
 
-[
-f(x_1),\qquad f(x_2)
-]
+$$
+f(x_1), \qquad f(x_2)
+$$
 
 If:
 
-[
-f(x_1)<f(x_2)
-]
+$$
+f(x_1) < f(x_2)
+$$
 
 the minimum is retained in the interval:
 
-[
-[a,x_2]
-]
+$$
+[a, x_2]
+$$
 
 Otherwise, the retained interval becomes:
 
-[
-[x_1,b]
-]
+$$
+[x_1, b]
+$$
 
 The process is repeated until the interval is sufficiently small.
 
-Algorithm requirements:
+**Algorithm requirements:**
 
 1. Accept an objective function, lower bound, upper bound, and options structure.
 2. Validate that the lower bound is strictly less than the upper bound.
@@ -151,31 +153,32 @@ Algorithm requirements:
 8. Continue until the interval-width tolerance is satisfied or the maximum iteration count is reached.
 9. Return the estimated minimiser and its objective function value.
 
-Options structure:
+**Options structure:**
 
-Option| Default| Description
-"tol"| (10^{-8})| Absolute interval-width tolerance.
-"max_iter"| 100| Maximum number of iterations.
+| Option | Default | Description |
+| --- | --- | --- |
+| `tol` | $10^{-8}$ | Absolute interval-width tolerance. |
+| `max_iter` | 100 | Maximum number of iterations. |
 
-Convergence requirements:
+**Convergence requirements:**
 
 The primary stopping condition shall be:
 
-[
-b_k-a_k\leq \text{tol}
-]
+$$
+b_k - a_k \leq \text{tol}
+$$
 
 The estimated minimiser may be taken as the midpoint of the final interval:
 
-[
-x_{\min}=\frac{a_k+b_k}{2}
-]
+$$
+x_{\min} = \frac{a_k + b_k}{2}
+$$
 
 The final objective value shall be evaluated at the returned minimiser.
 
 The algorithm shall report non-convergence if the maximum iteration count is reached before the interval-width condition is satisfied.
 
-Numerical requirements:
+**Numerical requirements:**
 
 - The function must be defined and finite throughout the search interval.
 - The algorithm assumes the objective function is unimodal on the selected interval.
@@ -183,7 +186,7 @@ Numerical requirements:
 - The surviving interior point and its function value should be reused to minimise unnecessary function evaluations.
 - Equal function values shall be handled consistently.
 
-History requirements:
+**History requirements:**
 
 Record at each iteration:
 
@@ -193,31 +196,31 @@ Record at each iteration:
 - Both objective function values.
 - Current interval width.
 
-Test cases:
+**Test cases:**
 
 1. Quadratic function:
 
-[
-f(x)=(x-3)^2+2
-]
+$$
+f(x) = (x-3)^2 + 2
+$$
 
 Expected minimum:
 
-[
-x_{\min}=3,\qquad f_{\min}=2
-]
+$$
+x_{\min} = 3, \qquad f_{\min} = 2
+$$
 
 2. Another shifted quadratic:
 
-[
-f(x)=2(x+2)^2+5
-]
+$$
+f(x) = 2(x+2)^2 + 5
+$$
 
 Expected minimum:
 
-[
-x_{\min}=-2,\qquad f_{\min}=5
-]
+$$
+x_{\min} = -2, \qquad f_{\min} = 5
+$$
 
 3. A trigonometric function with a known minimum over a selected unimodal interval.
 4. A function with a minimum close to one of the interval boundaries.
@@ -225,7 +228,7 @@ x_{\min}=-2,\qquad f_{\min}=5
 6. Invalid bounds and non-finite objective evaluations.
 7. Maximum iteration limit reached before convergence.
 
-Visualisation requirements:
+**Visualisation requirements:**
 
 - Plot the objective function over the original search interval.
 - Mark the current search interval at selected iterations.
@@ -235,68 +238,69 @@ Visualisation requirements:
 
 ---
 
-4.2 Gradient Descent
+### 4.2 Gradient Descent
 
 Function interface:
 
+```matlab
 [xmin, fmin, info] = gradient_descent(f, grad_f, x0, options)
+```
 
-Objective:
+**Objective:**
 
 Find a local minimum of a differentiable objective function by repeatedly moving in the direction opposite to its gradient.
 
 The initial implementation shall support both single-variable and multivariable objective functions.
 
-Mathematical formulation:
+**Mathematical formulation:**
 
 For an objective function:
 
-[
-f:\mathbb{R}^n\rightarrow\mathbb{R}
-]
+$$
+f : \mathbb{R}^n \rightarrow \mathbb{R}
+$$
 
 The gradient is:
 
-[
-\nabla f(\mathbf{x})=
+$$
+\nabla f(\mathbf{x}) =
 \begin{bmatrix}
-\frac{\partial f}{\partial x_1}\
-\frac{\partial f}{\partial x_2}\
-\vdots\
-\frac{\partial f}{\partial x_n}
+\dfrac{\partial f}{\partial x_1} \\
+\dfrac{\partial f}{\partial x_2} \\
+\vdots \\
+\dfrac{\partial f}{\partial x_n}
 \end{bmatrix}
-]
+$$
 
 The update rule is:
 
-[
-\mathbf{x}_{k+1}
-
-\mathbf{x}_k-\alpha_k\nabla f(\mathbf{x}_k)
-]
+$$
+\mathbf{x}_{k+1} = \mathbf{x}_k - \alpha_k \nabla f(\mathbf{x}_k)
+$$
 
 where:
 
-- (\mathbf{x}_k) is the current solution estimate.
-- (\alpha_k) is the learning rate or step size.
-- (\nabla f(\mathbf{x}_k)) is the gradient at the current estimate.
+- $\mathbf{x}_k$ is the current solution estimate.
+- $\alpha_k$ is the learning rate or step size.
+- $\nabla f(\mathbf{x}_k)$ is the gradient at the current estimate.
 
-Gradient Requirements:
+**Gradient Requirements:**
 
 The initial implementation shall require an explicit gradient function handle.
 
 For example:
 
+```matlab
 f = @(x) x(1)^2 + 2*x(2)^2;
-
 grad_f = @(x) [
     2*x(1);
     4*x(2)
 ];
+```
 
 Automatic or numerical gradient calculation is outside the initial scope.
 
-Algorithm requirements:
+**Algorithm requirements:**
 
 1. Accept the objective function, gradient function, initial guess, and options structure.
 2. Validate the inputs.
@@ -306,29 +310,28 @@ Algorithm requirements:
 6. Continue iterating until the configured convergence condition is satisfied or the maximum iteration count is reached.
 7. Return the estimated minimiser, objective value, and execution information.
 
-Options structure:
+**Options structure:**
 
-Option| Default| Description
-"alpha"| 0.01| Fixed learning rate.
-"grad_tol"| (10^{-8})| Gradient norm tolerance.
-"max_iter"| 1000| Maximum number of iterations.
-"step_tol"| (10^{-12})| Solution-change tolerance.
+| Option | Default | Description |
+| --- | --- | --- |
+| `alpha` | 0.01 | Fixed learning rate. |
+| `grad_tol` | $10^{-8}$ | Gradient norm tolerance. |
+| `max_iter` | 1000 | Maximum number of iterations. |
+| `step_tol` | $10^{-12}$ | Solution-change tolerance. |
 
-Convergence requirements:
+**Convergence requirements:**
 
 The primary convergence criterion shall be based on the gradient norm:
 
-[
-|\nabla f(\mathbf{x}_k)|_2
-\leq \text{grad_tol}
-]
+$$
+\lVert \nabla f(\mathbf{x}_k) \rVert_2 \leq \text{grad\_tol}
+$$
 
 The solution change shall also be monitored:
 
-[
-\Delta x_k=
-|\mathbf{x}_{k+1}-\mathbf{x}_k|_2
-]
+$$
+\Delta x_k = \lVert \mathbf{x}_{k+1} - \mathbf{x}_k \rVert_2
+$$
 
 A small solution change alone must not establish convergence because an unsuitable learning rate or numerical stagnation may produce very small updates without reaching a stationary point.
 
@@ -339,7 +342,7 @@ The implementation should distinguish between:
 - Divergence or non-finite values.
 - Maximum iteration limit reached.
 
-Learning Rate Requirements:
+**Learning Rate Requirements:**
 
 The initial implementation shall use a fixed learning rate.
 
@@ -351,7 +354,7 @@ The implementation must document that:
 
 Automatic learning-rate selection and line search are outside the initial scope.
 
-Numerical requirements:
+**Numerical requirements:**
 
 - The initial guess must be a finite real vector.
 - The gradient must have the same number of components as the optimisation variable.
@@ -360,7 +363,7 @@ Numerical requirements:
 - The algorithm must detect non-finite intermediate values.
 - The implementation must support one-dimensional and multidimensional problems.
 
-History requirements:
+**History requirements:**
 
 Record at each iteration:
 
@@ -372,47 +375,47 @@ Record at each iteration:
 - Learning rate.
 - Change in solution vector.
 
-Test cases:
+**Test cases:**
 
 1. One-dimensional quadratic:
 
-[
-f(x)=(x-4)^2
-]
+$$
+f(x) = (x-4)^2
+$$
 
-[
-f'(x)=2(x-4)
-]
+$$
+f'(x) = 2(x-4)
+$$
 
 Expected minimum:
 
-[
-x_{\min}=4,\qquad f_{\min}=0
-]
+$$
+x_{\min} = 4, \qquad f_{\min} = 0
+$$
 
 2. Two-dimensional quadratic:
 
-[
-f(x,y)=x^2+2y^2
-]
+$$
+f(x,y) = x^2 + 2y^2
+$$
 
 Expected minimum:
 
-[
-(x_{\min},y_{\min})=(0,0)
-]
+$$
+(x_{\min}, y_{\min}) = (0,0)
+$$
 
 3. Shifted two-dimensional quadratic:
 
-[
-f(x,y)=(x-2)^2+3(y+1)^2
-]
+$$
+f(x,y) = (x-2)^2 + 3(y+1)^2
+$$
 
 Expected minimum:
 
-[
-(x_{\min},y_{\min})=(2,-1)
-]
+$$
+(x_{\min}, y_{\min}) = (2,-1)
+$$
 
 4. A multivariable quadratic with correlated variables.
 5. A function with a poorly conditioned objective landscape.
@@ -422,7 +425,7 @@ Expected minimum:
 9. Invalid gradient dimensions.
 10. Maximum iteration limit reached before convergence.
 
-Visualisation requirements:
+**Visualisation requirements:**
 
 For one-dimensional functions:
 
@@ -441,21 +444,22 @@ For two-dimensional functions:
 
 ---
 
-5. Comparative Analysis
+## 5. Comparative Analysis
 
-5.1 Algorithm Comparison
+### 5.1 Algorithm Comparison
 
 Compare the methods using the following characteristics:
 
-Characteristic| Golden-Section Search| Gradient Descent
-Problem dimension| One variable| One or more variables
-Derivative required| No| Yes
-Search type| Bounded interval| Unconstrained
-Initial information| Search interval| Initial guess
-Main convergence indicator| Interval width| Gradient norm
-Typical limitation| Requires unimodality| Sensitive to learning rate and conditioning
+| Characteristic | Golden-Section Search | Gradient Descent |
+| --- | --- | --- |
+| Problem dimension | One variable | One or more variables |
+| Derivative required | No | Yes |
+| Search type | Bounded interval | Unconstrained |
+| Initial information | Search interval | Initial guess |
+| Main convergence indicator | Interval width | Gradient norm |
+| Typical limitation | Requires unimodality | Sensitive to learning rate and conditioning |
 
-5.2 Test Functions
+### 5.2 Test Functions
 
 Use common one-dimensional functions where possible to compare the methods.
 
@@ -468,7 +472,7 @@ Include:
 
 For gradient descent, additionally include multivariable quadratic functions.
 
-5.3 Performance Metrics
+### 5.3 Performance Metrics
 
 Compare:
 
@@ -481,7 +485,7 @@ Compare:
 - Execution time.
 - Convergence status.
 
-5.4 Visualisation
+### 5.4 Visualisation
 
 Produce:
 
@@ -494,8 +498,9 @@ Produce:
 
 ---
 
-6. Project Structure
+## 6. Project Structure
 
+```text
 optimisation/
 ├── golden_section.m
 ├── gradient_descent.m
@@ -509,10 +514,11 @@ optimisation/
 └── tests/
     ├── test_golden_section.m
     └── test_gradient_descent.m
+```
 
 ---
 
-7. Acceptance Criteria
+## 7. Acceptance Criteria
 
 This section is considered complete when:
 
@@ -529,7 +535,7 @@ This section is considered complete when:
 
 ---
 
-8. Limitations
+## 8. Limitations
 
 The initial implementation will not include:
 
@@ -548,14 +554,14 @@ The initial implementation will not include:
 
 These may be considered for future extensions.
 
-9. Reference Implementations
+## 9. Reference Implementations
 
 GNU Octave provides optimisation functions through its core functions and packages.
 
-After validating the custom implementations, use suitable built-in functions such as "fminbnd" for bounded one-dimensional minimisation and "fminunc" where available for unconstrained optimisation.
+After validating the custom implementations, use suitable built-in functions such as `fminbnd` for bounded one-dimensional minimisation and `fminunc` where available for unconstrained optimisation.
 
 The built-in functions must not replace the algorithms being implemented. Their purpose is to verify numerical results and provide additional comparisons.
 
 ---
 
-End of Technical Requirements Document
+*End of Technical Requirements Document*

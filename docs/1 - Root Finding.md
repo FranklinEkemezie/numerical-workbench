@@ -1,27 +1,27 @@
-Technical Requirements Document
+# Technical Requirements Document
 
-Section 01: Root Finding
+## Section 01: Root Finding
 
-Project: Numerical Methods Workbench
-Section: Root Finding
-Technology: GNU Octave
-Algorithms: Bisection Method, Newton-Raphson Method, Secant Method
-Version: 1.0
-Status: Draft
+**Project:** Numerical Methods Workbench  
+**Section:** Root Finding  
+**Technology:** GNU Octave  
+**Algorithms:** Bisection Method, Newton-Raphson Method, Secant Method  
+**Version:** 1.0  
+**Status:** Draft
 
 ---
 
-1. Overview
+## 1. Overview
 
-1.1 Purpose
+### 1.1 Purpose
 
 This section defines the technical requirements for implementing numerical root-finding algorithms in the Numerical Methods Workbench.
 
 The section shall provide numerical methods for approximating solutions to nonlinear equations of the form:
 
-[
-f(x)=0
-]
+$$
+f(x) = 0
+$$
 
 The implementation shall include three root-finding algorithms:
 
@@ -31,7 +31,7 @@ The implementation shall include three root-finding algorithms:
 
 Each algorithm shall be implemented independently as a reusable GNU Octave function.
 
-1.2 Objectives
+### 1.2 Objectives
 
 The implementation shall:
 
@@ -42,36 +42,36 @@ The implementation shall:
 - Handle invalid inputs and failure conditions.
 - Allow comparison of convergence rates and computational performance.
 
-2. General Requirements
+## 2. General Requirements
 
-2.1 Function Interface
+### 2.1 Function Interface
 
 Each algorithm shall accept:
 
-- A function handle representing the equation (f(x)=0).
+- A function handle representing the equation $f(x) = 0$.
 - Initial values appropriate to the selected algorithm.
 - A convergence tolerance.
 - A maximum iteration count.
 
 The Newton-Raphson implementation shall additionally accept a derivative function handle.
 
-2.2 Convergence Criteria
+### 2.2 Convergence Criteria
 
 The algorithms shall support configurable convergence criteria.
 
 The following stopping conditions shall be supported where mathematically applicable:
 
-A. Absolute error in successive approximations
+**A. Absolute error in successive approximations**
 
-[
-|x_{n+1}-x_n| \leq \epsilon_x
-]
+$$
+\left| x_{n+1} - x_n \right| \leq \epsilon_x
+$$
 
-B. Residual error
+**B. Residual error**
 
-[
-|f(x_{n+1})| \leq \epsilon_f
-]
+$$
+\left| f(x_{n+1}) \right| \leq \epsilon_f
+$$
 
 The implementation shall allow the user to configure these tolerances independently.
 
@@ -79,13 +79,13 @@ Convergence shall be declared when either configured criterion is satisfied.
 
 The default tolerance values shall be:
 
-- Absolute approximation tolerance: (10^{-8})
-- Function residual tolerance: (10^{-8})
+- Absolute approximation tolerance: $10^{-8}$
+- Function residual tolerance: $10^{-8}$
 - Maximum iterations: 100
 
 The default values shall be overridable by the caller.
 
-2.3 Output Requirements
+### 2.3 Output Requirements
 
 Each algorithm shall return:
 
@@ -107,7 +107,7 @@ At minimum, it shall record:
 
 Algorithm-specific history fields may be included where necessary.
 
-2.4 Failure Handling
+### 2.4 Failure Handling
 
 The implementations shall detect and appropriately handle:
 
@@ -121,77 +121,81 @@ The implementations shall detect and appropriately handle:
 
 A failure to converge shall not be silently reported as successful completion.
 
-3. Algorithm 1: Bisection Method
+## 3. Algorithm 1: Bisection Method
 
-3.1 Description
+### 3.1 Description
 
 The Bisection Method is a bracketing root-finding algorithm that repeatedly divides an interval into two halves and retains the half containing a sign change.
 
 It requires a continuous function over the initial interval.
 
-3.2 Mathematical Formulation
+### 3.2 Mathematical Formulation
 
 Given an initial interval:
 
-[
-[a,b]
-]
+$$
+[a, b]
+$$
 
 such that:
 
-[
-f(a)f(b)<0
-]
+$$
+f(a) f(b) < 0
+$$
 
 The midpoint is calculated as:
 
-[
-c_n=\frac{a_n+b_n}{2}
-]
+$$
+c_n = \frac{a_n + b_n}{2}
+$$
 
 The interval is updated according to the sign of the function at the midpoint.
 
 If:
 
-[
-f(a_n)f(c_n)<0
-]
+$$
+f(a_n) f(c_n) < 0
+$$
 
 then:
 
-[
-a_{n+1}=a_n,\qquad b_{n+1}=c_n
-]
+$$
+a_{n+1} = a_n, \qquad b_{n+1} = c_n
+$$
 
 Otherwise:
 
-[
-a_{n+1}=c_n,\qquad b_{n+1}=b_n
-]
+$$
+a_{n+1} = c_n, \qquad b_{n+1} = b_n
+$$
 
 The process continues until a convergence criterion is satisfied.
 
-3.3 Function Interface
+### 3.3 Function Interface
 
 Proposed function signature:
 
+```matlab
 [root, info] = bisection(f, a, b, options)
+```
 
-Inputs:
+**Inputs:**
 
-Parameter| Description
-"f"| Function handle
-"a"| Lower interval boundary
-"b"| Upper interval boundary
-"options"| Convergence and iteration configuration
+| Parameter | Description |
+| --- | --- |
+| `f` | Function handle |
+| `a` | Lower interval boundary |
+| `b` | Upper interval boundary |
+| `options` | Convergence and iteration configuration |
 
-Outputs:
+**Outputs:**
 
-Output| Description
-"root"| Estimated root
-"info"| Structure containing convergence information and iteration history
+| Output | Description |
+| --- | --- |
+| `root` | Estimated root |
+| `info` | Structure containing convergence information and iteration history |
 
-3.4 Functional Requirements
+### 3.4 Functional Requirements
 
 The implementation shall:
 
@@ -207,7 +211,7 @@ The implementation shall:
 
 The implementation shall use a numerically safer midpoint calculation where appropriate to avoid unnecessary overflow.
 
-3.5 Algorithm-Specific Outputs
+### 3.5 Algorithm-Specific Outputs
 
 The iteration history shall additionally record:
 
@@ -216,7 +220,7 @@ The iteration history shall additionally record:
 - Midpoint.
 - Interval width.
 
-3.6 Validation Requirements
+### 3.6 Validation Requirements
 
 The implementation shall be tested using:
 
@@ -230,45 +234,49 @@ The implementation shall also be tested to verify that the interval width decrea
 
 ---
 
-4. Algorithm 2: Newton-Raphson Method
+## 4. Algorithm 2: Newton-Raphson Method
 
-4.1 Description
+### 4.1 Description
 
 The Newton-Raphson Method is an iterative root-finding algorithm that uses the derivative of a function to estimate successive approximations to a root.
 
 It generally exhibits quadratic convergence near a simple root under suitable conditions.
 
-4.2 Mathematical Formulation
+### 4.2 Mathematical Formulation
 
-Given an initial approximation (x_0), successive approximations are calculated using:
+Given an initial approximation $x_0$, successive approximations are calculated using:
 
-[
-x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
-]
+$$
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}
+$$
 
 The iteration continues until a convergence criterion is satisfied.
 
-4.3 Function Interface
+### 4.3 Function Interface
 
 Proposed function signature:
 
+```matlab
 [root, info] = newton_raphson(f, df, x0, options)
+```
 
-Inputs:
+**Inputs:**
 
-Parameter| Description
-"f"| Function handle
-"df"| Derivative function handle
-"x0"| Initial root approximation
-"options"| Convergence and iteration configuration
+| Parameter | Description |
+| --- | --- |
+| `f` | Function handle |
+| `df` | Derivative function handle |
+| `x0` | Initial root approximation |
+| `options` | Convergence and iteration configuration |
 
-Outputs:
+**Outputs:**
 
-Output| Description
-"root"| Estimated root
-"info"| Structure containing convergence information and iteration history
+| Output | Description |
+| --- | --- |
+| `root` | Estimated root |
+| `info` | Structure containing convergence information and iteration history |
 
-4.4 Functional Requirements
+### 4.4 Functional Requirements
 
 The implementation shall:
 
@@ -285,7 +293,7 @@ The implementation shall not silently divide by zero or continue with invalid nu
 
 The derivative shall initially be supplied explicitly as a function handle. Automatic symbolic or numerical differentiation is outside the scope of this implementation.
 
-4.5 Algorithm-Specific Outputs
+### 4.5 Algorithm-Specific Outputs
 
 The iteration history shall additionally record:
 
@@ -294,7 +302,7 @@ The iteration history shall additionally record:
 - Derivative value.
 - Successive approximation difference.
 
-4.6 Validation Requirements
+### 4.6 Validation Requirements
 
 The implementation shall be tested using:
 
@@ -308,50 +316,49 @@ Testing shall demonstrate the effect of different initial approximations on conv
 
 ---
 
-5. Algorithm 3: Secant Method
+## 5. Algorithm 3: Secant Method
 
-5.1 Description
+### 5.1 Description
 
 The Secant Method is an iterative root-finding algorithm that approximates the derivative of a function using two previous function evaluations.
 
 Unlike Newton-Raphson, it does not require an explicitly supplied derivative.
 
-5.2 Mathematical Formulation
+### 5.2 Mathematical Formulation
 
-Given two initial approximations (x_0) and (x_1), successive approximations are calculated using:
+Given two initial approximations $x_0$ and $x_1$, successive approximations are calculated using:
 
-[
-x_{n+1}
-
-x_n-
-f(x_n)
-\frac{x_n-x_{n-1}}
-{f(x_n)-f(x_{n-1})}
-]
+$$
+x_{n+1} = x_n - f(x_n) \frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}
+$$
 
 The iteration continues until a convergence criterion is satisfied.
 
-5.3 Function Interface
+### 5.3 Function Interface
 
 Proposed function signature:
 
+```matlab
 [root, info] = secant(f, x0, x1, options)
+```
 
-Inputs:
+**Inputs:**
 
-Parameter| Description
-"f"| Function handle
-"x0"| First initial approximation
-"x1"| Second initial approximation
-"options"| Convergence and iteration configuration
+| Parameter | Description |
+| --- | --- |
+| `f` | Function handle |
+| `x0` | First initial approximation |
+| `x1` | Second initial approximation |
+| `options` | Convergence and iteration configuration |
 
-Outputs:
+**Outputs:**
 
-Output| Description
-"root"| Estimated root
-"info"| Structure containing convergence information and iteration history
+| Output | Description |
+| --- | --- |
+| `root` | Estimated root |
+| `info` | Structure containing convergence information and iteration history |
 
-5.4 Functional Requirements
+### 5.4 Functional Requirements
 
 The implementation shall:
 
@@ -365,7 +372,7 @@ The implementation shall:
 - Detect non-finite intermediate calculations.
 - Report non-convergence when the maximum iteration count is reached.
 
-5.5 Algorithm-Specific Outputs
+### 5.5 Algorithm-Specific Outputs
 
 The iteration history shall additionally record:
 
@@ -375,7 +382,7 @@ The iteration history shall additionally record:
 - New approximation.
 - Approximation difference.
 
-5.6 Validation Requirements
+### 5.6 Validation Requirements
 
 The implementation shall be tested using:
 
@@ -389,11 +396,11 @@ Testing shall demonstrate how the choice of initial approximations affects conve
 
 ---
 
-6. Comparative Analysis
+## 6. Comparative Analysis
 
 The workbench shall include a demonstration that compares the three algorithms using common test functions.
 
-6.1 Comparison Parameters
+### 6.1 Comparison Parameters
 
 The following properties shall be compared:
 
@@ -404,52 +411,53 @@ The following properties shall be compared:
 - Convergence behaviour.
 - Computational execution time.
 
-6.2 Convergence Visualisation
+### 6.2 Convergence Visualisation
 
 The demonstration shall provide plots showing:
 
-A. Approximation convergence
+**A. Approximation convergence**
 
 Plot the estimated root against iteration number.
 
-B. Error convergence
+**B. Error convergence**
 
 Plot the approximation error against iteration number, preferably using a logarithmic vertical axis where appropriate.
 
-C. Function behaviour
+**C. Function behaviour**
 
 Plot the test function and indicate the estimated root.
 
-6.3 Comparative Test Functions
+### 6.3 Comparative Test Functions
 
 The following functions are proposed:
 
 1. Polynomial:
 
-[
-f(x)=x^3-x-2
-]
+$$
+f(x) = x^3 - x - 2
+$$
 
 2. Transcendental function:
 
-[
-f(x)=e^{-x}-x
-]
+$$
+f(x) = e^{-x} - x
+$$
 
 3. Trigonometric function:
 
-[
-f(x)=\cos(x)-x
-]
+$$
+f(x) = \cos(x) - x
+$$
 
 The initial values or intervals shall be selected appropriately for each algorithm.
 
 Where possible, all three algorithms shall be evaluated against the same root and test function to allow meaningful comparison.
 
-7. Software Organisation
+## 7. Software Organisation
 
 The root-finding section shall be organised as follows:
 
+```text
 root_finding/
 │
 ├── bisection.m
@@ -466,10 +474,11 @@ root_finding/
     ├── test_bisection.m
     ├── test_newton_raphson.m
     └── test_secant.m
+```
 
 The implementation shall maintain separation between algorithm functions, demonstration scripts and test scripts.
 
-8. Acceptance Criteria
+## 8. Acceptance Criteria
 
 The root-finding section shall be considered complete when:
 
@@ -484,7 +493,7 @@ The root-finding section shall be considered complete when:
 - Results are verified against known roots or sufficiently accurate reference solutions.
 - The implementations are documented and reusable.
 
-9. Constraints and Limitations
+## 9. Constraints and Limitations
 
 - GNU Octave shall be the primary implementation environment.
 - All three algorithms shall operate on real-valued scalar inputs and return real-valued scalar root approximations.
@@ -497,4 +506,4 @@ The root-finding section shall be considered complete when:
 
 ---
 
-End of Technical Requirements Document
+*End of Technical Requirements Document*
