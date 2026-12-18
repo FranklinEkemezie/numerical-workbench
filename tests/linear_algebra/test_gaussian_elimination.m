@@ -93,10 +93,11 @@ function case_inputs_unchanged()
     b = [9; 8];
     A_before = A;
     b_before = b;
-    [~, ~] = gaussian_elimination(A, b);
+    [x, ~] = gaussian_elimination(A, b);
 
     tf_equal(A, A_before, "A is not modified");
     tf_equal(b, b_before, "b is not modified");
+    tf_close(x, [1.9; 1.4], 1e-12, "correct solution from the unmodified system");
 end
 
 function case_one_by_one()
