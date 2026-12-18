@@ -62,6 +62,7 @@ numerical-workbench/
 │   ├── optimisation/          test_golden_section.m, test_gradient_descent.m
 │   ├── signal_processing/     test_dft.m, test_moving_average.m
 │   ├── frequency_analysis/    test_fft.m, test_low_pass_filter.m
+│   ├── run_tests.m            Aggregate test runner for all suites
 │   └── helpers/               tf_* assertion helpers
 ├── examples/
 │   ├── root_finding/          bisection_demo.m, newton_raphson_demo.m, secant_demo.m, comparison_demo.m
@@ -71,7 +72,7 @@ numerical-workbench/
 │   ├── interpolation/         lagrange_demo.m, clamped_spline_demo.m, natural_spline_demo.m, interpolation_comparison.m
 │   ├── optimisation/          golden_section_demo.m, gradient_descent_1d_demo.m, gradient_descent_2d_demo.m, learning_rate_comparison.m
 │   ├── signal_processing/     dft_demo.m, moving_average_demo.m
-│   └── frequency_analysis/    fft_demo.m, low_pass_filter_demo.m
+│   └── frequency_analysis/    fft_demo.m, low_pass_filter_demo.m, filter_frequency_response.m
 ├── docs/
 │   ├── PRD.md                 General project requirements
 │   └── 1 - Root Finding.md … 8 - Frequency-Domain Analysis and Filtering.md   Section technical requirements
