@@ -2,7 +2,7 @@
 %
 % All three methods solve f(x) = x^3 - x - 2 for the root near 1.52138 and
 % the script reports iterations, residuals, errors and execution times, and
-% produces convergence and function plots.
+% produces error convergence, root-estimate convergence and function plots.
 
 script_dir = fileparts(mfilename("fullpath"));
 addpath(fullfile(script_dir, "..", "..", "src", "root_finding"));
@@ -72,5 +72,22 @@ title("Root Estimates on f(x) = x^3 - x - 2");
 legend("f(x)", "Bisection", "Newton-Raphson", "Secant", "y = 0", "Location", "northwest");
 hold off;
 print(fig2, fullfile(results_dir, "root_finding_comparison_function.png"), "-dpng");
+
+% Estimated root estimate against iteration for all three methods.
+max_iter_plot = max([numel(i_b.history.iteration), numel(i_n.history.iteration), ...
+    numel(i_s.history.iteration)]);
+fig3 = figure("name", "Root-finding: estimated root vs iteration");
+plot(i_b.history.iteration, i_b.history.c, "b.-", "LineWidth", 1.5, "MarkerSize", 10);
+hold on;
+plot(i_n.history.iteration, i_n.history.x, "ro-", "LineWidth", 1.5, "MarkerSize", 7);
+plot(i_s.history.iteration, i_s.history.x_new, "gs-", "LineWidth", 1.5, "MarkerSize", 7);
+plot([1, max_iter_plot], [exact, exact], "k--", "LineWidth", 1.2);
+grid on;
+xlabel("Iteration");
+ylabel("Root estimate x_n");
+title("Estimated Root vs Iteration: Bisection vs Newton-Raphson vs Secant");
+legend("Bisection", "Newton-Raphson", "Secant", "Exact root", "Location", "northeast");
+hold off;
+print(fig3, fullfile(results_dir, "root_finding_comparison_root_estimates.png"), "-dpng");
 
 fprintf("Plots saved to %s\n", results_dir);

@@ -1,7 +1,8 @@
 % SECANT_DEMO  Demonstrate the Secant root-finding method.
 %
 % Finds the root of f(x) = cos(x) - x using the Secant Method with initial
-% approximations x0 = 0 and x1 = 1, then plots convergence and the function.
+% approximations x0 = 0 and x1 = 1, then plots convergence, the root
+% estimate against iteration, and the function with the estimated root.
 
 script_dir = fileparts(mfilename("fullpath"));
 addpath(fullfile(script_dir, "..", "..", "src", "root_finding"));
@@ -54,5 +55,19 @@ title("Secant Method: f(x) = cos(x) - x");
 legend("f(x)", "iterates", "estimated root", "y = 0", "Location", "northeast");
 hold off;
 print(fig2, fullfile(results_dir, "secant_function.png"), "-dpng");
+
+% Plot the estimated root against iteration number.
+fig3 = figure("name", "Secant: estimated root vs iteration");
+plot(info.history.iteration, info.history.x_new, "co-", "LineWidth", 1.5, "MarkerSize", 6);
+hold on;
+grid on;
+plot([info.history.iteration(1), info.history.iteration(end)], [exact, exact], ...
+    "r--", "LineWidth", 1.2);
+xlabel("Iteration");
+ylabel("Root estimate x_n");
+title("Secant: Estimated Root vs Iteration");
+legend("Root estimate", "Exact root", "Location", "southeast");
+hold off;
+print(fig3, fullfile(results_dir, "secant_root_estimate.png"), "-dpng");
 
 fprintf("Plots saved to %s\n", results_dir);

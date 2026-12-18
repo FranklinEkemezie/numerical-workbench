@@ -1,7 +1,8 @@
 % BISECTION_DEMO  Demonstrate the bisection root-finding method.
 %
 % Finds the root of f(x) = x^3 - x - 2 on [1, 2], plots the function with
-% the estimated root, and plots the convergence of the bracket error.
+% the estimated root, the root estimate against iteration, and the
+% convergence of the bracket error.
 
 script_dir = fileparts(mfilename("fullpath"));
 addpath(fullfile(script_dir, "..", "..", "src", "root_finding"));
@@ -52,5 +53,19 @@ xlabel("Iteration");
 ylabel("Error estimate (b - a)/2");
 title("Bisection Convergence");
 print(fig2, fullfile(results_dir, "bisection_convergence.png"), "-dpng");
+
+% Plot the estimated root against iteration number.
+fig3 = figure("name", "Bisection: estimated root vs iteration");
+plot(info.history.iteration, info.history.c, "bo-", "LineWidth", 1.5, "MarkerSize", 5);
+hold on;
+grid on;
+plot([info.history.iteration(1), info.history.iteration(end)], [exact, exact], ...
+    "r--", "LineWidth", 1.2);
+xlabel("Iteration");
+ylabel("Root estimate x_n");
+title("Bisection: Estimated Root vs Iteration");
+legend("Root estimate", "Exact root", "Location", "southeast");
+hold off;
+print(fig3, fullfile(results_dir, "bisection_root_estimate.png"), "-dpng");
 
 fprintf("Plots saved to %s\n", results_dir);
