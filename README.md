@@ -69,7 +69,7 @@ numerical-workbench/
 │   ├── calculus/              central_difference_demo.m, trapezoidal_demo.m, simpson_demo.m, integration_comparison.m
 │   ├── ode/                   euler_demo.m, heun_demo.m, rk4_demo.m, method_comparison.m
 │   ├── interpolation/         lagrange_demo.m, clamped_spline_demo.m, natural_spline_demo.m, interpolation_comparison.m
-│   ├── optimisation/          golden_section_demo.m, gradient_descent_demo.m
+│   ├── optimisation/          golden_section_demo.m, gradient_descent_1d_demo.m, gradient_descent_2d_demo.m, learning_rate_comparison.m
 │   ├── signal_processing/     dft_demo.m, moving_average_demo.m
 │   └── frequency_analysis/    fft_demo.m, low_pass_filter_demo.m
 ├── docs/
