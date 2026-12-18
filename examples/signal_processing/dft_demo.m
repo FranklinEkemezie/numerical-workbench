@@ -16,7 +16,7 @@ end
 fs = 1000;                  % sampling frequency [Hz]
 N = 64;                     % number of samples
 t = (0:N-1)' / fs;
-f1 = 50;   f2 = 120;        % signal frequencies [Hz]
+f1 = 62.5;  f2 = 125;       % bin-centred signal frequencies [Hz]
 
 % Multi-frequency signal: DFT, reference check, and spectrum plot.
 x = sin(2 * pi * f1 * t) + 0.5 * sin(2 * pi * f2 * t);
@@ -25,7 +25,8 @@ x = sin(2 * pi * f1 * t) + 0.5 * sin(2 * pi * f2 * t);
 X_ref = fft(x);
 
 fprintf("=== Discrete Fourier Transform Demonstration ===\n");
-fprintf("Signal: sin(2*pi*50*t) + 0.5*sin(2*pi*120*t), fs = %g Hz, N = %d\n", fs, N);
+fprintf("Signal: sin(2*pi*%g*t) + 0.5*sin(2*pi*%g*t), fs = %g Hz, N = %d\n", ...
+    f1, f2, fs, N);
 fprintf("Max |DFT - fft| : %.3e\n", norm(X - X_ref));
 fprintf("Samples: %d\n", info.samples);
 fprintf("Sampling frequency: %g Hz\n", info.sampling_frequency);
