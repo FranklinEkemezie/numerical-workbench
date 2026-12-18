@@ -64,10 +64,10 @@ end
 function case_orientation()
     x_col = [1; 2; 3; 4];
     [y_col, ~] = moving_average(x_col, 2);
-    tf_check(iscolumn(y_col), "column input returns column output", ...);
+    tf_check(iscolumn(y_col), "column input returns column output");
     x_row = x_col.';
     [y_row, ~] = moving_average(x_row, 2);
-    tf_check(isrow(y_row), "row input returns row output", ...);
+    tf_check(isrow(y_row), "row input returns row output");
     tf_close(y_row.', y_col, 1e-12, "row and column outputs are transposes");
 end
 
@@ -85,12 +85,12 @@ end
 function case_info_structure()
     [y, info] = moving_average([1 2 3 4], 2);
     tf_struct_fields(info, {"method", "window_length", "coefficients", "delay", "status"}, "info");
-    tf_check(strcmp(info.method, "moving_average"), "method name", ...);
-    tf_check(info.window_length == 2, "window_length value", ...);
+    tf_check(strcmp(info.method, "moving_average"), "method name");
+    tf_check(info.window_length == 2, "window_length value");
     tf_check(isnumeric(info.coefficients) && all(isfinite(info.coefficients)), ...
-        "coefficients are finite numeric", ...);
+        "coefficients are finite numeric");
     tf_close(info.delay, 0.5, 1e-12, "delay equals (M-1)/2");
-    tf_check(ischar(info.status) && ~isempty(info.status), "non-empty status", ...);
+    tf_check(ischar(info.status) && ~isempty(info.status), "non-empty status");
 end
 
 function case_empty_input()

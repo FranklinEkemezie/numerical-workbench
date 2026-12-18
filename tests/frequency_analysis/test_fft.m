@@ -51,21 +51,21 @@ function case_n_equals_1()
     x = 7;
     [X, info] = fast_fourier_transform(x, 100);
     tf_close(X, 7, 1e-12, "N = 1 returns the sample unchanged");
-    tf_check(info.stages == 0, "stages = log2(1) = 0", ...);
+    tf_check(info.stages == 0, "stages = log2(1) = 0");
 end
 
 function case_dc_signal()
     x = ones(32, 1) * 4;
     [X, ~] = fast_fourier_transform(x, 1);
     tf_close(X(1), 128, 1e-10, "DC bin equals N*4");
-    tf_check(max(abs(X(2:end))) < 1e-10, "non-DC bins are zero for a DC signal", ...);
+    tf_check(max(abs(X(2:end))) < 1e-10, "non-DC bins are zero for a DC signal");
 end
 
 function case_stages()
     [~, info8] = fast_fourier_transform(zeros(8, 1), 1);
     [~, info64] = fast_fourier_transform(zeros(64, 1), 1);
-    tf_check(info8.stages == 3, "stages for N=8", ...);
-    tf_check(info64.stages == 6, "stages for N=64", ...);
+    tf_check(info8.stages == 3, "stages for N=8");
+    tf_check(info64.stages == 6, "stages for N=64");
 end
 
 function case_single_sided()
@@ -73,7 +73,7 @@ function case_single_sided()
     [~, info] = fast_fourier_transform(x, 8);
     expected_len = floor(8 / 2) + 1;
     tf_check(numel(info.amplitude_spectrum) == expected_len, ...
-        "single-sided spectrum length floor(N/2)+1", ...);
+        "single-sided spectrum length floor(N/2)+1");
 end
 
 function case_frequency_axis()
@@ -88,10 +88,10 @@ end
 function case_orientation()
     x_col = randn(32, 1);
     [X_col, ~] = fast_fourier_transform(x_col);
-    tf_check(iscolumn(X_col), "column input returns column output", ...);
+    tf_check(iscolumn(X_col), "column input returns column output");
     x_row = x_col.';
     [X_row, ~] = fast_fourier_transform(x_row);
-    tf_check(isrow(X_row), "row input returns row output", ...);
+    tf_check(isrow(X_row), "row input returns row output");
     tf_close(X_row.', X_col, 1e-12, "row and column outputs are transposes");
 end
 
@@ -100,10 +100,10 @@ function case_info_structure()
     [X, info] = fast_fourier_transform(x, 1000);
     tf_struct_fields(info, {"method", "samples", "sampling_frequency", "frequencies", ...
         "single_sided_frequencies", "amplitude_spectrum", "stages", "status"}, "info");
-    tf_check(strcmp(info.method, "fast_fourier_transform"), "method name", ...);
-    tf_check(info.samples == numel(x), "samples equals N", ...);
-    tf_check(info.stages == log2(16), "stages equals log2(N)", ...);
-    tf_check(ischar(info.status) && ~isempty(info.status), "non-empty status", ...);
+    tf_check(strcmp(info.method, "fast_fourier_transform"), "method name");
+    tf_check(info.samples == numel(x), "samples equals N");
+    tf_check(info.stages == log2(16), "stages equals log2(N)");
+    tf_check(ischar(info.status) && ~isempty(info.status), "non-empty status");
 end
 
 function case_empty_input()

@@ -39,7 +39,7 @@ function case_default_y0()
     x = [10; 20; 30; 40];
     [y, info] = low_pass_filter(x, 100, 10);
     tf_close(y(1), x(1), 1e-12, "with default y0=x(1), the first output is x(1)");
-    tf_check(info.initial_output == x(1), "initial_output defaults to x(1)", ...);
+    tf_check(info.initial_output == x(1), "initial_output defaults to x(1)");
 end
 
 function case_constant()
@@ -70,10 +70,10 @@ end
 function case_orientation()
     x_col = [1; 2; 3; 4];
     [y_col, ~] = low_pass_filter(x_col, 100, 10);
-    tf_check(iscolumn(y_col), "column input returns column output", ...);
+    tf_check(iscolumn(y_col), "column input returns column output");
     x_row = x_col.';
     [y_row, ~] = low_pass_filter(x_row, 100, 10);
-    tf_check(isrow(y_row), "row input returns row output", ...);
+    tf_check(isrow(y_row), "row input returns row output");
     tf_close(y_row.', y_col, 1e-12, "row and column outputs are transposes");
 end
 
@@ -81,17 +81,17 @@ function case_supplied_y0()
     x = [10; 20; 30];
     [y_custom, ~] = low_pass_filter(x, 100, 10, 0);
     [y_default, ~] = low_pass_filter(x, 100, 10, x(1));
-    tf_check(~isequal(y_custom, y_default), "supplied y0 changes the output", ...);
+    tf_check(~isequal(y_custom, y_default), "supplied y0 changes the output");
 end
 
 function case_info_structure()
     [y, info] = low_pass_filter([1 2 3 4], 100, 10);
     tf_struct_fields(info, {"method", "sampling_frequency", "cutoff_frequency", ...
         "sampling_period", "time_constant", "alpha", "initial_output", "b", "a", "status"}, "info");
-    tf_check(strcmp(info.method, "low_pass_filter"), "method name", ...);
-    tf_check(info.sampling_frequency == 100, "sampling_frequency", ...);
-    tf_check(info.cutoff_frequency == 10, "cutoff_frequency", ...);
-    tf_check(ischar(info.status) && ~isempty(info.status), "non-empty status", ...);
+    tf_check(strcmp(info.method, "low_pass_filter"), "method name");
+    tf_check(info.sampling_frequency == 100, "sampling_frequency");
+    tf_check(info.cutoff_frequency == 10, "cutoff_frequency");
+    tf_check(ischar(info.status) && ~isempty(info.status), "non-empty status");
 end
 
 function case_empty_input()
