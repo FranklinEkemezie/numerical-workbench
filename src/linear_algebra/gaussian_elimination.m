@@ -25,9 +25,7 @@ function [x, info] = gaussian_elimination(A, b)
 %     A - non-empty, square, real-valued numeric matrix with finite
 %         entries.
 %     b - real-valued numeric vector with the same number of rows as A.
-%         A row vector may be accepted and converted to a column vector,
-%         or consistently rejected; the chosen behaviour must be
-%         documented.
+%         A row vector is accepted and converted to a column vector.
 %
 %   Outputs:
 %     x    - computed solution vector (column vector).

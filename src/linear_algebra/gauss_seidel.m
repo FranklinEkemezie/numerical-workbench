@@ -18,10 +18,10 @@ function [x, info] = gauss_seidel(A, b, x0, options)
 %     A       - non-empty, square, real-valued numeric matrix with finite
 %               entries.
 %     b       - real-valued numeric column vector with the same number of
-%               rows as A (row-vector handling must be documented and
-%               consistent with gaussian_elimination).
+%               rows as A (row-vector handling is consistent with
+%               gaussian_elimination).
 %     x0      - real-valued numeric initial guess with length equal to the
-%               number of unknowns.
+%               number of unknowns. Defaults to zeros if omitted/empty.
 %     options - same options and defaults as jacobi:
 %                 tol      : residual norm tolerance; default 1e-8.
 %                 max_iter : maximum iterations; default 100.

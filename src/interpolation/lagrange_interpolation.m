@@ -30,10 +30,8 @@ function [yq, info] = lagrange_interpolation(x, y, xq)
 %              query_points  : number of query points evaluated.
 %              status        : execution status.
 %              coefficients  : polynomial coefficients where practical.
-%                              The direct Lagrange evaluation need not
-%                              expand the polynomial; if coefficients are
-%                              returned (e.g. power-basis coefficients in
-%                              descending order) document the convention.
+%                              Power-basis coefficients in descending order
+%                              such that polyval(coefficients, xq) == yq.
 %              extrapolated   : logical true if ANY query point lies
 %                              outside [min(x), max(x)].
 %

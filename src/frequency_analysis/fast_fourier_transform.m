@@ -4,8 +4,8 @@ function [X, info] = fast_fourier_transform(x, fs)
 %   [X, info] = fast_fourier_transform(x)
 %   [X, info] = fast_fourier_transform(x, fs)
 %
-%   Implements an efficient radix-2 decimation-in-time/decomposition FFT
-%   for power-of-two signal lengths, O(N log2 N) instead of O(N^2).
+%   Implements an efficient radix-2 decimation-in-time FFT for
+%   power-of-two signal lengths, O(N log2 N) instead of O(N^2).
 %
 %   Mathematical formulation (docs/8 - Frequency-Domain Analysis and
 %   Filtering.md, section 2.1):
