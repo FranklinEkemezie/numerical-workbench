@@ -110,16 +110,18 @@ See the function help (`help bisection`) for each algorithm's exact interface.
 
 ## Running the Tests
 
-Test suites use the `tf_*` assertion helpers in `tests/helpers/`. Run a suite directly:
+Test suites use the `tf_*` assertion helpers in `tests/helpers/`. Run every suite in one pass from the repository root:
+
+```bash
+octave --eval "addpath('tests'); run_tests"
+```
+
+`run_tests` (in `tests/run_tests.m`) discovers all `tests/<section>/test_*.m` suites, prints per-case PASS/FAIL results, prints an aggregate summary, and exits non-zero when any suite fails or errors, including syntax errors. It raises an error in that case when called without an output argument, so command-line and CI invocations fail loudly.
+
+Run a single suite directly while developing:
 
 ```bash
 octave --eval "addpath('tests/root_finding','tests/helpers'); test_bisection"
-```
-
-Or run all suites from the repo root:
-
-```bash
-for f in tests/*/test_*.m; do octave --eval "addpath(genpath('src'), 'tests/helpers'); run('$f')"; done
 ```
 
 Each suite prints per-case PASS/FAIL results and a final summary with actionable hints for any failures.
